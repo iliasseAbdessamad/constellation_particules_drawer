@@ -69,3 +69,13 @@ canvas.addEventListener("click", function(e){
 })
 
 
+/**
+ * Draws a circle each time the mouse moves over the canvas  
+ */
+canvas.addEventListener("mousemove", function(e){
+    mouse.x = e.x;
+    mouse.y = e.y;
+
+    drawFilledCircle(40, "green");
+})
+
