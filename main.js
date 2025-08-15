@@ -34,11 +34,11 @@ let hue = 0;
  */
 const animate = () => {
     //clearing the entire canvas element
-    //ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     //with this technique our circles can leave trails us they move
-    ctx.fillStyle = "rgba(0, 0, 0, 0.02)";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    //ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+    //ctx.fillRect(0, 0, canvas.width, canvas.height);
     
     handleCicles();
     hue++;
