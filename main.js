@@ -14,6 +14,13 @@ const adjustCanvasSize = () => {
 }
 
 
+/** @type {object} - will hold the x and y position of the PointerEvent, to access them globaly */
+const mouse = {
+    x: undefined,
+    y: undefined
+}
+
+
 /**
  * Draws a filled circle in the center of the canvas.
  * 
@@ -21,14 +28,14 @@ const adjustCanvasSize = () => {
  * @param {string} color - The fill color of the circle (any valid CSS color string).
  * @returns {void}
  */
-const drawCircleOnTheCenterOfTheCanvas = (radius, color) => {
-    const x_coordinate = canvas.width / 2;
-    const y_coordinate = canvas.height / 2;
+const drawFilledCircle = (radius, color) => {
+    const x_coordinate = mouse.x;
+    const y_coordinate = mouse.y;
     const start_angle = 0;
     const end_angle = 2 * Math.PI;
 
-    ctx.beginPath();
     ctx.fillStyle = color;
+    ctx.beginPath();
     ctx.arc(x_coordinate, y_coordinate, radius, start_angle, end_angle);
     ctx.fill();
 }
@@ -47,18 +54,18 @@ adjustCanvasSize();
  */
 window.addEventListener("resize", (e) => {
     adjustCanvasSize();
-
-    /**
-     * Because the canvas size is reset when the window resize event is triggered, 
-     * everything that was previously drawn will disappear, so we need to redraw it
-     */
-    drawCircleOnTheCenterOfTheCanvas(40, "#FFF")
 })
 
 
+
 /**
- * Drawing a circle when the page is loaded 
+ * Draws a circle on the canvas each time the user clicks on it.
  */
-drawCircleOnTheCenterOfTheCanvas(40, "#FFF")
+canvas.addEventListener("click", function(e){
+    mouse.x = e.x;
+    mouse.y = e.y ;
+
+    drawFilledCircle(40, "#FFF")
+})
 
 
