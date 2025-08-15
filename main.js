@@ -25,6 +25,10 @@ const mouse = {
 const circles = []
 
 
+/** @type {number} */
+let hue = 0;
+
+
 /**
  * @type {() => void} - Creates an animation loop
  */
@@ -37,6 +41,7 @@ const animate = () => {
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     
     handleCicles();
+    hue++;
     requestAnimationFrame(animate);
 }
 
@@ -96,7 +101,7 @@ class Circle {
      * @returns {void}
      */
     draw(){
-        ctx.fillStyle = "white";
+        ctx.fillStyle = `hsl(${hue} ,100% ,50%)`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
         ctx.fill();
@@ -143,7 +148,7 @@ canvas.addEventListener("mousemove", function(e){
     mouse.x = e.x;
     mouse.y = e.y;
 
-    for(let i=0; i<5; i++){
+    for(let i=0; i<3; i++){
         circles.push(new Circle())
     }
 })
