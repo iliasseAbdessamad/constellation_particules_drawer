@@ -30,8 +30,12 @@ const circles = []
  */
 const animate = () => {
     //clearing the entire canvas element
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    //ctx.clearRect(0, 0, canvas.width, canvas.height);
 
+    //with this technique our circles can leave trails us they move
+    ctx.fillStyle = "rgba(0, 0, 0, 0.2)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    
     handleCicles();
     requestAnimationFrame(animate);
 }
@@ -139,7 +143,7 @@ canvas.addEventListener("mousemove", function(e){
     mouse.x = e.x;
     mouse.y = e.y;
 
-    for(let i=0; i<3; i++){
+    for(let i=0; i<5; i++){
         circles.push(new Circle())
     }
 })
