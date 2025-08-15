@@ -21,24 +21,8 @@ const mouse = {
 }
 
 
-/**
- * Draws a filled circle in the center of the canvas.
- * 
- * @param {number} radius - The radius of the circle
- * @param {string} color - The fill color of the circle (any valid CSS color string).
- * @returns {void}
- */
-const drawFilledCircle = (radius, color) => {
-    const x_coordinate = mouse.x;
-    const y_coordinate = mouse.y;
-    const start_angle = 0;
-    const end_angle = 2 * Math.PI;
-
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(x_coordinate, y_coordinate, radius, start_angle, end_angle);
-    ctx.fill();
-}
+/** @type {Circle[]} - An array of Circle objects */
+const circles = []
 
 
 /**
@@ -48,10 +32,72 @@ const animate = () => {
     //clearing the entire canvas element
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    drawFilledCircle(40, "#FFF")
+    handleCicles();
     requestAnimationFrame(animate);
 }
 
+
+/**
+ * @type {() => void} - updates and draws each circle object in the circles array
+ */
+const handleCicles = () => {
+    for(let i=0; i<circles.length; i++){
+        circles[i].update();
+        circles[i].draw();
+
+        //removes a circle object which its size is less than or equals to 0.3 from the circles array
+        if(circles[i].size <= 0.3){
+            circles.splice(i, 1)
+            i--;
+        }
+    }
+}
+
+
+/**
+ * Represents a circle
+ */
+class Circle {
+    
+    constructor(){
+        this.x = mouse.x;
+        this.y = mouse.y;
+        
+        //size property is a random value between 1 and 16
+        this.size = Math.random() * 15 + 1;
+
+        //speedX property is a random value between -1.5 and 1.5
+        this.speedX = Math.random() * 3 - 1.5  
+
+        //speedY property is a random value between -1.5 and 1.5
+        this.speedY = Math.random() * 3 - 1.5
+    }
+    
+    /**
+     * Will update the x and y coordinates of the circle object 
+     * @returns {void}
+     */
+    update(){
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if(this.size > 0.2){
+            this.size -= 0.1;
+        }
+    }
+
+    /**
+     * draws a circle based on the circle object properties
+     *
+     * @returns {void}
+     */
+    draw(){
+        ctx.fillStyle = "white";
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
+        ctx.fill();
+    }
+}
 
 
 
@@ -74,22 +120,28 @@ window.addEventListener("resize", (e) => {
 
 
 /**
- * Draws a circle on the canvas each time the user clicks on it.
+ * Draws 10 circles on the canvas each time the user clicks on it.
  */
 canvas.addEventListener("click", function(e){
     mouse.x = e.x;
     mouse.y = e.y ;
-    console.log("click");
+
+    for(let i=0; i<10; i++){
+        circles.push(new Circle())
+    }
 })
 
 
 /**
- * Draws a circle each time the mouse moves over the canvas  
+ * Draws 3 circle each time the mouse moves over the canvas  
  */
 canvas.addEventListener("mousemove", function(e){
     mouse.x = e.x;
     mouse.y = e.y;
-    console.log("mouseover");
+
+    for(let i=0; i<3; i++){
+        circles.push(new Circle())
+    }
 })
 
 
