@@ -41,7 +41,7 @@ const animate = () => {
     //ctx.fillRect(0, 0, canvas.width, canvas.height);
     
     handleCicles();
-    hue++;
+    hue += 5;
     requestAnimationFrame(animate);
 }
 
@@ -53,6 +53,35 @@ const handleCicles = () => {
     for(let i=0; i<circles.length; i++){
         circles[i].update();
         circles[i].draw();
+
+        for(let j=i; j<circles.length; j++){
+            //the distance between circle[i] and circle[j] on X axis
+            const distanceX = circles[i].x - circles[j].x;
+
+            //the distance between circle[i] and circle[j] on Y axis
+            const distanceY = circles[i].y - circles[j].y;
+            
+            //calculate the hypotenuse of the imaginary triangle
+            const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+
+            //if the distance between 2 circles is less than 100, i will draw a line between those 2 circles 
+            if(distance < 100){
+                ctx.beginPath();
+                
+                ctx.strokeStyle = circles[i].color;
+                ctx.lineWidth = circles[i].size / 10;
+
+                //the line will start at (x, y) circle[i] coordinate:
+                ctx.moveTo(circles[i].x, circles[i].y);
+
+                //the line will end at (x, y) circle[j] coordinate:
+                ctx.lineTo(circles[j].x, circles[j].y);
+
+                ctx.stroke();
+
+                ctx.closePath();
+            }
+        }
 
         //removes a circle object which its size is less than or equals to 0.3 from the circles array
         if(circles[i].size <= 0.3){
