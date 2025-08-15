@@ -41,6 +41,21 @@ const drawFilledCircle = (radius, color) => {
 }
 
 
+/**
+ * @type {() => void} - Creates an animation loop
+ */
+const animate = () => {
+    //clearing the entire canvas element
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    drawFilledCircle(40, "#FFF")
+    requestAnimationFrame(animate);
+}
+
+
+
+
+
 
 /**
  * this will ensure that what we draw in the canvas element, 
@@ -64,8 +79,7 @@ window.addEventListener("resize", (e) => {
 canvas.addEventListener("click", function(e){
     mouse.x = e.x;
     mouse.y = e.y ;
-
-    drawFilledCircle(40, "#FFF")
+    console.log("click");
 })
 
 
@@ -75,7 +89,8 @@ canvas.addEventListener("click", function(e){
 canvas.addEventListener("mousemove", function(e){
     mouse.x = e.x;
     mouse.y = e.y;
-
-    drawFilledCircle(40, "green");
+    console.log("mouseover");
 })
 
+
+animate();
