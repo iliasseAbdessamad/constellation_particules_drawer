@@ -76,10 +76,13 @@ class Circle {
         this.size = Math.random() * 15 + 1;
 
         //speedX property is a random value between -1.5 and 1.5
-        this.speedX = Math.random() * 3 - 1.5  
+        this.speedX = Math.random() * 3 - 1.5;
 
         //speedY property is a random value between -1.5 and 1.5
-        this.speedY = Math.random() * 3 - 1.5
+        this.speedY = Math.random() * 3 - 1.5;
+
+        //each circle will remembre its color 
+        this.color = `hsl(${hue} ,100% ,50%)`;
     }
     
     /**
@@ -101,7 +104,7 @@ class Circle {
      * @returns {void}
      */
     draw(){
-        ctx.fillStyle = `hsl(${hue} ,100% ,50%)`;
+        ctx.fillStyle = this.color;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, 2 * Math.PI);
         ctx.fill();
